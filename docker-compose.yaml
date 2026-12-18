@@ -1,0 +1,13 @@
+services:
+  app:
+    image: laurahoyhtya/express-app:latest
+    ports:
+      - "127.0.0.1:8081:8080"
+    labels:
+      com.centurylinklabs.watchtower.enable: "true"
+
+  watchtower:
+    image: nickfedor/watchtower:latest
+    command: --interval 30 --label-enable
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
